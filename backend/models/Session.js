@@ -1,0 +1,3 @@
+const mongoose=require('mongoose');
+const sessionSchema=new mongoose.Schema({learner:{type:mongoose.Schema.Types.ObjectId,ref:'User',required:true},mentor:{type:mongoose.Schema.Types.ObjectId,ref:'User',required:true},topic:{type:String,required:true},subtopic:{type:String,required:true},scheduledAt:{type:Date,required:true},durationMinutes:{type:Number,default:60},credits:{type:Number,required:true,min:1},mode:{type:String,default:'Online'},location:{type:String,default:''},status:{type:String,enum:['booked','completed','cancelled'],default:'booked'}},{timestamps:true});
+module.exports=mongoose.models.Session||mongoose.model('Session',sessionSchema);
